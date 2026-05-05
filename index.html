@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yiyang Pu | UX & Systems Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1628;
+      --blue: #1d6ef5;
+      --blue-light: #4a90ff;
+      --accent: #ff4d4d;
+      --sky: #e8f1ff;
+      --ink: #0f1f35;
+      --muted: #607080;
+      --line: #dce6f0;
+      --white: #ffffff;
+      --off: #f6f9fd;
+      --card-shadow: 0 20px 60px rgba(10,22,40,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ───── NAV ───── */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(20px);
+      background: rgba(255,255,255,0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1200px; margin: 0 auto;
+      padding: 18px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800; font-size: 18px;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--navy); color: white;
+      padding: 9px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
+
+    /* ───── HERO ───── */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2147 60%, #0a1628 100%);
+      color: white;
+      padding: 100px 28px 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(29,110,245,0.18) 0%, transparent 70%);
+    }
+    /* decorative dot grid */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(29,110,245,0.18);
+      border: 1px solid rgba(29,110,245,0.35);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #8ab8ff;
+      margin-bottom: 26px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; color: #4a90ff; }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: white;
+    }
+    h1 .accent { color: #5ba8ff; }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,0.68);
+      font-weight: 300; max-width: 500px;
+      margin-bottom: 36px; line-height: 1.7;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--blue); color: white;
+      box-shadow: 0 12px 28px rgba(29,110,245,0.38);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(29,110,245,0.48); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+    /* hero phone mockup */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .phone-frame {
+      width: 280px;
+      background: #161d2d;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .phone-notch {
+      width: 90px; height: 22px;
+      background: #161d2d;
+      border-radius: 0 0 18px 18px;
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      z-index: 5;
+    }
+    .phone-screen {
+      background: linear-gradient(180deg, #d8eeff 0%, #ffffff 100%);
+      border-radius: 34px;
+      height: 540px;
+      overflow: hidden;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0a1628, #1d3a7a);
+      padding: 36px 18px 18px;
+      color: white;
+    }
+    .app-logo-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800; font-size: 22px; letter-spacing: -0.03em;
+    }
+    .app-logo-name em { color: #70b3ff; font-style: normal; }
+    .app-pill {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 5px 12px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      font-size: 11px; color: #a8d4ff;
+      font-weight: 600;
+    }
+    .app-body { padding: 14px; }
+    .app-alert {
+      background: #fff2f0;
+      border: 1px solid #ffccc5;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .app-alert strong { color: #c0200f; display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .app-card {
+      background: white;
+      border: 1px solid #dce8f5;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+    .app-card .card-title { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; color: #0a1628; margin-bottom: 2px; }
+    .app-card .card-desc { font-size: 11px; color: #6b7c90; }
+
+    /* hero stats strip */
+    .hero-stats {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 28px;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stats-row {
+      display: flex; gap: 0;
+      padding: 0;
+    }
+    .stat {
+      flex: 1;
+      padding: 22px 28px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; color: #5ba8ff; }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* ───── ABOUT ───── */
+    .about-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 90px 28px;
+    }
+    .about-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 18px;
+      text-align: center;
+    }
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 800; letter-spacing: -0.04em;
+      color: var(--navy); line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .about-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+    .about-photo-col { display: flex; justify-content: center; }
+    .about-photo-wrap {
+      position: relative;
+      width: 240px; height: 300px;
+    }
+    .about-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -8px -8px 8px 8px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      background: linear-gradient(135deg, var(--blue), #5ba8ff);
+      z-index: 0;
+      opacity: 0.15;
+    }
+    .about-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      position: relative; z-index: 1;
+      box-shadow: 0 28px 60px rgba(10,22,40,0.16);
+      border: 4px solid white;
+    }
+    .about-text-left { text-align: right; }
+    .about-text-left h2 { text-align: right; }
+    .about-text-left .about-body { text-align: right; }
+    .about-body { font-size: 16px; color: #4a5e72; line-height: 1.75; margin-bottom: 24px; }
+    .skills-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills-chips.right { justify-content: flex-end; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 500;
+      background: var(--sky); color: var(--blue);
+      border: 1px solid #cfe3ff;
+    }
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .about-card {
+      background: var(--off);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .about-card:hover { box-shadow: var(--card-shadow); transform: translateY(-2px); }
+    .about-card-icon { font-size: 24px; margin-bottom: 10px; }
+    .about-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: var(--navy); margin-bottom: 6px;
+    }
+    .about-card p { font-size: 14px; color: var(--muted); }
+
+    /* ───── PROJECT ───── */
+    .project-section {
+      background: var(--off);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .project-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 90px 28px;
+    }
+    .section-eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 12px;
+    }
+    .project-header { margin-bottom: 50px; }
+    .project-meta-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 20px;
+    }
+    .badge {
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: white; border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .badge.blue { background: var(--sky); border-color: #cfe3ff; color: var(--blue); }
+
+    /* project overview card */
+    .project-overview {
+      background: var(--navy);
+      border-radius: 30px;
+      padding: 40px 44px;
+      color: white;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .project-overview h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #5ba8ff; margin-bottom: 14px;
+    }
+    .project-overview p { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .project-overview ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .project-overview ul li {
+      font-size: 14px; color: rgba(255,255,255,0.72);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .project-overview ul li::before {
+      content: '→'; color: #5ba8ff; flex-shrink: 0;
+      font-size: 13px; margin-top: 1px;
+    }
+    .project-overview .hmw {
+      grid-column: 1 / -1;
+      background: rgba(29,110,245,0.18);
+      border: 1px solid rgba(29,110,245,0.3);
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-size: 16px; font-weight: 500;
+      color: #a8d0ff; line-height: 1.6;
+    }
+    .project-overview .hmw strong { color: white; display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5ba8ff; }
+
+    /* process timeline */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 50px;
+    }
+    .process-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .process-card:hover { box-shadow: var(--card-shadow); transform: translateY(-2px); }
+    .process-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px; font-weight: 800;
+      color: var(--blue); letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .process-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .process-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .process-card .corner-deco {
+      position: absolute; bottom: -12px; right: -12px;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(29,110,245,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* comparison table */
+    .compare-wrap {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin-top: 50px;
+    }
+    .compare-wrap table { width: 100%; border-collapse: collapse; }
+    .compare-wrap th {
+      padding: 18px 20px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px; font-weight: 700;
+      color: var(--navy); background: var(--sky);
+      text-align: left; border-bottom: 1px solid var(--line);
+    }
+    .compare-wrap td {
+      padding: 16px 20px; font-size: 14px;
+      border-bottom: 1px solid var(--line); color: #4a5e72;
+    }
+    .compare-wrap tr:last-child td { border-bottom: none; }
+    .compare-wrap tr.highlight td { background: #f0f6ff; }
+    .compare-wrap tr.highlight td:first-child {
+      font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--blue);
+    }
+    .chk { color: #0d8c52; font-weight: 800; font-size: 16px; }
+    .xmark { color: #c7351a; font-weight: 800; font-size: 16px; }
+
+    /* ───── VIDEO ───── */
+    .video-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 90px 28px;
+    }
+    .video-container {
+      border-radius: 28px; overflow: hidden;
+      box-shadow: var(--card-shadow);
+      background: #0a1628;
+      aspect-ratio: 16/9;
+    }
+    .video-container video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-fallback {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: white; gap: 14px; padding: 40px;
+      text-align: center;
+    }
+    .video-fallback .play-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(29,110,245,0.3);
+      border: 2px solid rgba(29,110,245,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+
+    /* ───── COURSEWORK ───── */
+    .coursework-section {
+      background: var(--off);
+      border-top: 1px solid var(--line);
+    }
+    .coursework-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 90px 28px;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .work-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex; flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .work-card:hover { box-shadow: var(--card-shadow); transform: translateY(-2px); }
+    .work-card-tag {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue);
+    }
+    .work-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 19px; font-weight: 700;
+      color: var(--navy); line-height: 1.2;
+    }
+    .work-card p { font-size: 14px; color: var(--muted); flex: 1; }
+    .work-card .arrow-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--blue);
+      margin-top: 4px;
+    }
+    .work-card .arrow-link:hover { gap: 10px; }
+
+    /* ───── RESUME ───── */
+    .resume-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 90px 28px;
+    }
+    .resume-card {
+      background: var(--navy);
+      border-radius: 30px;
+      padding: 50px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .resume-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #5ba8ff; margin-bottom: 14px;
+    }
+    .resume-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px; font-weight: 800;
+      letter-spacing: -0.03em;
+      color: white; margin-bottom: 8px;
+    }
+    .resume-subtitle { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 30px; }
+    .resume-block { margin-bottom: 24px; }
+    .resume-block h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #5ba8ff; margin-bottom: 8px;
+    }
+    .resume-block p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      margin-right: 10px; margin-top: 10px;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+    .btn-solid-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      background: var(--blue); color: white;
+      margin-top: 10px;
+      transition: all 0.2s;
+    }
+    .btn-solid-white:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(29,110,245,0.4); }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px;
+    }
+    .skill-chip {
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 12px; font-weight: 500;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: #070f1f;
+      color: rgba(255,255,255,0.5);
+      padding: 36px 28px;
+    }
+    .foot-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .foot-brand {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800; font-size: 16px; color: white;
+    }
+    footer a { color: #5ba8ff; }
+    footer a:hover { color: white; }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 860px) {
+      .hero-inner, .about-section, .project-overview, .resume-card { grid-template-columns: 1fr; }
+      .process-grid, .work-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .stats-row { flex-wrap: wrap; }
+      .stat { flex: none; width: 50%; }
+      .nav-links { display: none; }
+      .project-overview { padding: 28px; }
+      .resume-card { padding: 32px; }
+    }
+
+    /* ───── FADE IN ANIMATIONS ───── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * { animation: fadeUp 0.6s ease both; }
+    .hero-badge { animation-delay: 0.05s; }
+    h1 { animation-delay: 0.15s; }
+    .hero-sub { animation-delay: 0.25s; }
+    .btn-row { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">Yiyang <span>Pu</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#project">SafeLink</a>
+        <a href="#process">Process</a>
+        <a href="#video">Video</a>
+        <a href="#resume">Resumé</a>
+      </div>
+      <a href="https://crab-markup-57513902.figma.site" target="_blank" class="nav-cta">View Prototype ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">HCDI Portfolio · Columbia University</div>
+        <h1>Hi, I'm <span class="accent">Yiyang Pu.</span></h1>
+        <p class="hero-sub">
+          I'm a systems thinker & designer at Columbia studying Management Science & Engineering. I love solving real-world problems where data, people, and infrastructure collide.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://crab-markup-57513902.figma.site" target="_blank">View Figma Prototype ↗</a>
+          <a class="btn btn-ghost" href="#project">Read Case Study</a>
+          <a class="btn btn-ghost" href="#resume">Resumé</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-header">
+              <div class="app-logo-name"><em>Safe</em>Link</div>
+              <div class="app-pill">● Bluetooth Mesh Active</div>
+            </div>
+            <div class="app-body">
+              <div class="app-alert">
+                <strong>Emergency Alert</strong>
+                Cellular disrupted in Lower Manhattan. Verified 3 min ago via mesh relay.
+              </div>
+              <div class="app-card">
+                <div class="card-title">Nearby Help Point</div>
+                <div class="card-desc">Community Center — 0.4 mi · Open · Charging available</div>
+              </div>
+              <div class="app-card">
+                <div class="card-title">Route Update</div>
+                <div class="card-desc">Use 8th Ave northbound. Avoid flood zone near Canal St.</div>
+              </div>
+              <div class="app-card">
+                <div class="card-title">Offline Contacts</div>
+                <div class="card-desc">Send check-in through nearby devices — no signal needed.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- stats strip inside hero -->
+    <div style="max-width:1200px;margin:60px auto 0;padding:0 0;">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">1 semester</div>
+          <div class="stat-label">Project duration</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4 tools</div>
+          <div class="stat-label">Research, ideation, Figma, prototyping</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5 concepts</div>
+          <div class="stat-label">Evaluated before SafeLink</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">NYC</div>
+          <div class="stat-label">Real-world urban context</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-section">
+      <div class="about-label">About me</div>
+
+      <div class="about-top">
+        <!-- Left text -->
+        <div class="about-text-left">
+          <h2>Analytical<br/>thinker.</h2>
+          <p class="about-body">
+            M.S. student at Columbia University in Management Science & Engineering. My background blends mathematical economics, consulting, and data analysis.
+          </p>
+          <div class="skills-chips right">
+            <span class="chip">Systems Thinking</span>
+            <span class="chip">UX Research</span>
+            <span class="chip">Data Analysis</span>
+          </div>
+        </div>
+
+        <!-- Center photo -->
+        <div class="about-photo-col">
+          <div class="about-photo-wrap">
+            <img src="IMG_6066.JPG" alt="Yiyang Pu" />
+          </div>
+        </div>
+
+        <!-- Right text -->
+        <div>
+          <h2>Human-centered<br/>designer.</h2>
+          <p class="about-body">
+            I approach design problems by understanding systems, not just screens — translating user needs into practical, testable concepts grounded in real-world constraints.
+          </p>
+          <div class="skills-chips">
+            <span class="chip">Figma</span>
+            <span class="chip">Problem Framing</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom cards -->
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🔗</div>
+          <h3>Systems Thinking</h3>
+          <p>I map how people, infrastructure, institutions, and constraints interact — finding intervention points others miss.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔍</div>
+          <h3>Research + Synthesis</h3>
+          <p>Combining interviews, secondary research, and competitive analysis to surface clear problem frames.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🎯</div>
+          <h3>Human-Centered Design</h3>
+          <p>Translating user needs into practical, accessible, and testable design concepts grounded in real constraints.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <div class="project-section" id="project">
+    <div class="project-inner">
+      <div class="project-header">
+        <div class="section-eyebrow">Featured Project</div>
+        <h2>SafeLink — Offline Emergency<br/>Communication for NYC</h2>
+        <p style="font-size:17px;color:var(--muted);max-width:620px;margin-top:14px;">A semester-long HCDI project exploring communication breakdown during digital disruption. From research to a Figma prototype.</p>
+        <div class="project-meta-row">
+          <span class="badge blue">Product/UX Design</span>
+          <span class="badge blue">Figma</span>
+          <span class="badge">Disaster Resilience</span>
+          <span class="badge">Bluetooth Mesh</span>
+          <span class="badge">NYC</span>
+          <a class="badge blue" href="https://crab-markup-57513902.figma.site" target="_blank">View Prototype ↗</a>
+        </div>
+      </div>
+
+      <div class="project-overview">
+        <div>
+          <h3>The Problem</h3>
+          <p>NYC residents depend entirely on internet and cellular service for transit, payments, emergency alerts, and family communication. When those systems fail — as they do during storms, outages, and disasters — people face confusion, decision paralysis, and no backup plan.</p>
+        </div>
+        <div>
+          <h3>The Solution</h3>
+          <ul>
+            <li>Offline alerts & local status updates via Bluetooth mesh</li>
+            <li>Hyperlocal messaging through nearby devices</li>
+            <li>Emergency service access and quick contacts</li>
+            <li>Route, road, and transit guidance without signal</li>
+            <li>Verified NYC government source integration</li>
+          </ul>
+        </div>
+        <div class="hmw">
+          <strong>Design Question</strong>
+          How might we maintain trusted, accessible communication so NYC residents can stay informed and function during network and cellular service failure?
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div id="process">
+        <div class="section-eyebrow" style="margin-top:60px;">Design Process</div>
+        <h2 style="margin-top:10px;">From broad territory<br/>to focused concept.</h2>
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-num">STEP 01</div>
+            <h3>Territory + Research</h3>
+            <p>Investigated digital infrastructure failure during urban disasters — using NYC emergency management, FEMA lifelines, and utility outage data to understand how digital dependence creates cascading failures.</p>
+            <div class="corner-deco"></div>
+          </div>
+          <div class="process-card">
+            <div class="process-num">STEP 02</div>
+            <h3>Primary Interview</h3>
+            <p>Interviews revealed that digital connectivity is assumed, not planned for. The core issue wasn't immediate danger — it was confusion and decision paralysis when normal information channels went dark.</p>
+            <div class="corner-deco"></div>
+          </div>
+          <div class="process-card">
+            <div class="process-num">STEP 03</div>
+            <h3>Problem Framing</h3>
+            <p>Reframed disaster recovery as a communication and coordination problem: people need trusted, actionable updates on predictable channels when normal systems fail — not just survival information.</p>
+            <div class="corner-deco"></div>
+          </div>
+          <div class="process-card">
+            <div class="process-num">STEP 04</div>
+            <h3>Ideation + Evaluation</h3>
+            <p>Compared infrastructure, community, and individual-level concepts across 5 directions. Refined SafeLink to combine offline connectivity with trusted local communication and verified public-sector data.</p>
+            <div class="corner-deco"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitive table -->
+      <div style="margin-top:60px;">
+        <div class="section-eyebrow">Competitive Analysis</div>
+        <h2 style="margin-top:10px;">Why SafeLink?</h2>
+        <p style="font-size:16px;color:var(--muted);max-width:600px;margin-top:12px;margin-bottom:30px;">SafeLink goes beyond existing emergency tools by combining offline access, hyperlocal updates, user input, emergency pathways, and trusted public-sector partnership.</p>
+        <div class="compare-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Solution</th>
+                <th>Works Offline</th>
+                <th>Hyperlocal</th>
+                <th>User Input</th>
+                <th>Emergency Alerts</th>
+                <th>NYC Partnership</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Twitter / X</td><td class="xmark">✕</td><td class="xmark">✕</td><td class="chk">✓</td><td class="xmark">✕</td><td class="xmark">✕</td></tr>
+              <tr><td>FEMA App</td><td class="xmark">✕</td><td class="xmark">✕</td><td class="xmark">✕</td><td class="chk">✓</td><td class="xmark">✕</td></tr>
+              <tr><td>Bridgefy</td><td class="chk">✓</td><td class="xmark">✕</td><td class="chk">✓</td><td class="xmark">✕</td><td class="xmark">✕</td></tr>
+              <tr class="highlight"><td><strong>SafeLink</strong></td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-section" id="video">
+    <div class="section-eyebrow">Product Demo</div>
+    <h2 style="margin-top:10px;margin-bottom:8px;">See SafeLink in action.</h2>
+    <p style="font-size:16px;color:var(--muted);margin-bottom:30px;">A short walkthrough of how SafeLink helps NYC residents stay connected when networks fail.</p>
+    <div class="video-container">
+      <iframe 
+        src="https://drive.google.com/file/d/1qh7JXPX0Pv737CRplQAuWWNyaBbyt_L_/preview"
+        width="100%" height="100%"
+        allow="autoplay"
+        style="border:none;display:block;"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- COURSEWORK -->
+  <div class="coursework-section">
+    <div class="coursework-inner">
+      <div class="section-eyebrow">Selected Coursework</div>
+      <h2 style="margin-top:10px;">Key HCDI deliverables.</h2>
+      <div class="work-grid">
+        <a class="work-card" href="https://docs.google.com/presentation/d/1QeJM6IveMeAcLwPWDHUriKOSrtqggyHfFwXT1G1VTN8/edit?usp=sharing" target="_blank">
+          <div class="work-card-tag">Research · Problem Framing</div>
+          <h3>Territory & Research</h3>
+          <p>Primary research, territory mapping, and problem framing for communication breakdown during digital disruption.</p>
+          <div class="arrow-link">View Slides →</div>
+        </a>
+        <a class="work-card" href="https://docs.google.com/presentation/d/1yAIQde1qWvG2oZJptw4rOiP9EgUpV0Nh-TyFJiDLwss/edit?usp=sharing" target="_blank">
+          <div class="work-card-tag">Ideation · Strategy</div>
+          <h3>Ideation & Competition</h3>
+          <p>Three solution directions, competitor comparison, competitive positioning, and concept refinement.</p>
+          <div class="arrow-link">View Slides →</div>
+        </a>
+        <a class="work-card" href="https://docs.google.com/presentation/d/1XbhjfAVrIt3j30AJGK5QjI6mUMBstICH_LrZ4qSllME/edit?usp=sharing" target="_blank">
+          <div class="work-card-tag">Presentation · Pitch</div>
+          <h3>Final Presentation</h3>
+          <p>SafeLink pitch covering user value, ecosystem, fairness considerations, and interactive prototype screens.</p>
+          <div class="arrow-link">View Slides →</div>
+        </a>
+        <a class="work-card" href="https://crab-markup-57513902.figma.site" target="_blank">
+          <div class="work-card-tag">Prototype · Figma</div>
+          <h3>Interactive Prototype</h3>
+          <p>Full Figma prototype for SafeLink's alerts, offline messaging, and emergency service flows. Try it live.</p>
+          <div class="arrow-link">Open Prototype →</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME -->
+  <section id="resume" class="resume-section">
+    <div class="section-eyebrow">Background</div>
+    <h2 style="margin-top:10px;margin-bottom:40px;">Resumé</h2>
+    <div class="resume-card">
+      <div>
+        <div class="resume-name">Yiyang Pu</div>
+        <div class="resume-subtitle">MS Management Science & Engineering · Columbia University</div>
+
+        <div class="resume-block">
+          <h4>Education</h4>
+          <p>M.S. Management Science & Engineering, Columbia University<br/>
+          B.S. Mathematical Economics, University of Richmond</p>
+        </div>
+        <div class="resume-block">
+          <h4>Experience</h4>
+          <p>BCG Beijing · CITIC Securities · UR Summer Research · Weinstein Learning Center · CSSA Leadership · Shaanxi History Museum</p>
+        </div>
+        <div>
+          <a class="btn-solid-white" href="Resume.pdf" target="_blank">Download PDF ↓</a>
+          <a class="btn-outline-white" href="mailto:yp2784@columbia.edu">Contact Me →</a>
+        </div>
+      </div>
+      <div>
+        <h3>Skills</h3>
+        <div class="skills-list">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">RStudio</span>
+          <span class="skill-chip">Stata</span>
+          <span class="skill-chip">NetLogo</span>
+          <span class="skill-chip">Mathematica</span>
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Research Synthesis</span>
+          <span class="skill-chip">Presentation Design</span>
+          <span class="skill-chip">Microsoft Office</span>
+          <span class="skill-chip">Data Modeling</span>
+        </div>
+
+        <h3 style="margin-top:30px;">Languages</h3>
+        <div class="skills-list">
+          <span class="skill-chip">English (Fluent)</span>
+          <span class="skill-chip">Mandarin (Native)</span>
+        </div>
+
+        <h3 style="margin-top:30px;">Contact</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);margin-top:10px;">
+          <a href="mailto:yp2784@columbia.edu" style="color:#5ba8ff;">yp2784@columbia.edu</a><br/>
+          Columbia University, New York City
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand">Yiyang Pu</div>
+        <div style="margin-top:4px;font-size:13px;">Human-Centered Design · Columbia University</div>
+      </div>
+      <div style="font-size:13px;">
+        <a href="mailto:yp2784@columbia.edu">yp2784@columbia.edu</a>
+        &nbsp;·&nbsp;
+        <a href="https://crab-markup-57513902.figma.site" target="_blank">Figma Prototype</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
